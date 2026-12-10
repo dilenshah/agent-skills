@@ -15,7 +15,7 @@ The repository and the PR number come from the trigger. The run instructions can
 
 Do this before you read the diff. Keep it cheap.
 
-1. Get the PR: state, draft flag, author login, head SHA, base SHA, changed file count, additions, deletions, labels, and if it comes from a fork.
+1. Get the PR: state, draft flag, author login, head SHA, base SHA, commit count, changed file count, additions, deletions, labels, and if it comes from a fork.
 2. Stop and write one line, `Skipped: <reason>`, if any of these is true:
    - The run instructions give an author allowlist and the author is not on it.
    - The PR is closed, merged or a draft.
@@ -70,7 +70,7 @@ Report a finding only if you can point to it in the diff. If you are not sure, w
 ## Step 5: post
 
 - Post one GitHub review with the event `COMMENT`. Never approve. Never request changes. Never merge, close, push or edit the PR.
-- Write a review body of at most 4 lines. Line 1: `Reviewed <first 7 characters of head SHA>: N Must fix, M Consider, K Nit.` Line 2: the biggest risk, or `No issues found.` Last line: `<!-- hub-pr-review:<head SHA> -->`.
+- Write a review body of at most 4 lines. Line 1: `Reviewed the whole PR at <first 7 characters of head SHA> (<commit count> commits, <file count> files): <A> Must fix, <B> Consider, <C> Nit.` The head SHA is the latest commit. It does not mean you read only that commit. Line 2: the biggest risk, or `No issues found.` Last line: `<!-- hub-pr-review:<head SHA> -->`.
 - If a tool fails, post what you have and say which check you skipped.
 - Post nothing anywhere else.
 
